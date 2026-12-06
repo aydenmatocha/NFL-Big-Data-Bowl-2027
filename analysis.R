@@ -46,5 +46,12 @@ leaderboard_150 <- leaderboard %>% filter(n_plays >= 150)
 leaderboard_200 <- leaderboard %>% filter(n_plays >= 200) #%>% filter(nfl_id != 57144)
 leaderboard_300 <- leaderboard %>% filter(n_plays >= 300)
 
-ggplot(leaderboard_200, aes(x = avg_w_soe, y = a_break_deep, size = n_plays)) +
+ggplot(leaderboard_200, aes(x = avg_w_soe, y = a_break_short, size = n_plays)) +
     geom_point()
+
+leaderboard_scores <- get_scores(leaderboard)
+leaderboard_scores_200 <- get_scores(leaderboard_200)
+leaderboard_scores_100 <- get_scores(leaderboard_100)
+
+ggplot(leaderboard_scores_200, aes(x = avg_w_soe, y = avg, size = n_plays)) +
+  geom_point()

@@ -2,7 +2,6 @@ library(tidyverse)
 
 players <- read.csv("data/players.csv")
 wr_ids <- players %>% filter(nfl_position == "WR") %>% pull(nfl_id)
-combine_results <- read.csv("data/combine_results.csv")
 combine_tracking <- read.csv("data/combine_tracking.csv") %>% filter(nfl_id %in% wr_ids)
 
 a_break_short <- c()
@@ -31,9 +30,12 @@ get_break_frame <- function(df, k = 3, min_turn = 45, min_speed = 2) {
 
 # short: "SLANT_ROUTE_LEFT"
 get_a_break_short <- function(tracking) {
-  slant_tracking <- tracking %>% filter(drill_name == "SLANT_ROUTE_LEFT")
+  slant_tracking <- tracking %>% filter(drill_name == "SLOT_STRIKE_ROUTE_LEFT")
   if (nrow(slant_tracking) == 0) { # if didn't run, return NA
-    return(NA)
+    #slant_tracking <- tracking %>% filter(drill_name == "SPEED_OUT_LEFT")
+    #if (nrow(slant_tracking) == 0) { # if didn't run, return NA
+      return(NA)
+    #}
   }
   
   # assign frame ids
@@ -136,10 +138,10 @@ wr_combine_results <- data.frame(
 wr_combine_results$n_NA <- rowSums(is.na(wr_combine_results))
 
 # Testing
-# for (i in wr_ids) {
-#   tracking <- combine_tracking %>% filter(nfl_id == i)
-#   a_break_deep <- c(a_break_deep, get_a_break_deep(tracking))
-# }
+ # for (i in wr_ids) {
+ #   tracking <- combine_tracking %>% filter(nfl_id == i)
+ #   a_break_short <- c(a_break_short, get_a_break_short(tracking))
+ # }
 # 
 # ggplot(leaderboard_200, aes(x = weighted_soe, y = a_break_short, size = n_plays)) +
 #   geom_point()

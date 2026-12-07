@@ -16,7 +16,7 @@ animate_drill <- function(id, drill_input, att) {
   
   drill_anim <- nfl_field +
     geom_point(data = player, aes(x, y), size = 5) +
-    geom_label(data = player, aes(x, y + 3, label = round(y, 2)), color = "black", size = 3) +
+    geom_label(data = player, aes(x, y + 3, label = round(a, 2)), color = "black", size = 3) +
     transition_time(frame_id)
   
   return(animate(drill_anim, fps = 10, nframes = max(player$frame_id, na.rm = TRUE)))

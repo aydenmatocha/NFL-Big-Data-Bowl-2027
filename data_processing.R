@@ -27,8 +27,6 @@ summarize_plays <- function(input_df) {
   play_summary <- input_df %>%
     group_by(game_id, play_id, nfl_id) %>% 
     group_modify(~ {
-      #df <- .x %>% mutate(frame_id = row_number())
-      #.x$frame_id <- 1:nrow(.x)
       play <- .x[1, ] # should be 1 row
       x_at_snap <- .x %>% filter(event == "ball_snap") %>% pull(x)
       y_at_snap <- .x %>% filter(event == "ball_snap") %>% pull(y)
